@@ -13,6 +13,10 @@ export default function Results({
     duration: Number(duration),
   });
 
+  function getInvestedCapital(year) {
+    return Number(initialInvestment) + Number(annualInvestment) * year;
+  }
+
   return (
     <table id="result">
       <thead>
@@ -20,6 +24,8 @@ export default function Results({
           <th className="center">Year</th>
           <th>Investment Value</th>
           <th>Interest (Year)</th>
+          <th>Total Interest</th>
+          <th>Invested Capital</th>
         </tr>
       </thead>
       <tbody>
@@ -28,10 +34,15 @@ export default function Results({
             <td className="center">{yearData.year}</td>
             <td>{formatter.format(yearData.valueEndOfYear)}</td>
             <td>{formatter.format(yearData.interest)}</td>
+            <td>
+              {formatter.format(
+                yearData.valueEndOfYear - getInvestedCapital(yearData.year)
+              )}
+            </td>
+            <td>{formatter.format(getInvestedCapital(yearData.year))}</td>
           </tr>
         ))}
       </tbody>
     </table>
   );
-
 }
