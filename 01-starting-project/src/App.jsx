@@ -4,11 +4,12 @@ import UserInput from './components/UserInput.jsx';
 import Results from './components/Results.jsx';
 
 function App() {
-  // start of changed code
-  const [initialInvestment, setInitialInvestment] = useState(69);
-  const [annualInvestment, setAnnualInvestment] = useState(1855);
-  const [expectedReturn, setExpectedReturn] = useState(67);
+  const [initialInvestment, setInitialInvestment] = useState(10000);
+  const [annualInvestment, setAnnualInvestment] = useState(300);
+  const [expectedReturn, setExpectedReturn] = useState(5.5);
   const [duration, setDuration] = useState(12);
+
+  const durationIsValid = duration >= 1;
 
   return (
     <>
@@ -22,13 +23,18 @@ function App() {
         onAnnualChange={setAnnualInvestment}
         onReturnChange={setExpectedReturn}
         onDurationChange={setDuration}
-        />
-      <Results
-        initialInvestment={initialInvestment}
-        annualInvestment={annualInvestment}
-        expectedReturn={expectedReturn}
-        duration={duration}
       />
+      {!durationIsValid && (
+        <p className="center">Please enter a duration of at least 1 year.</p>
+      )}
+      {durationIsValid && (
+        <Results
+          initialInvestment={initialInvestment}
+          annualInvestment={annualInvestment}
+          expectedReturn={expectedReturn}
+          duration={duration}
+        />
+      )}
     </>
   )
 }
